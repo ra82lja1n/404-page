@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Drop Cards with Full-Screen Background Motion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Drop animation for main cards */
+        @keyframes drop {
+            0% {
+                transform: translateY(-200px) scale(0.8) rotateX(20deg);
+                opacity: 0;
+            }
+
+            60% {
+                transform: translateY(20px) scale(1.05) rotateX(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .drop-anim {
+            animation: drop 0.9s cubic-bezier(0.25, 1.2, 0.5, 1) forwards;
+        }
+
+        /* Glow on hover */
+        .hover-glow:hover {
+            box-shadow: 0 0 25px rgba(0, 255, 170, 0.7), 0 0 40px rgba(0, 255, 170, 0.4);
+            transform: scale(1.08);
+        }
+
+        .hover-glow-inner:hover {
+            box-shadow: 0 0 18px rgba(0, 200, 255, 0.6);
+            transform: scale(1.12);
+        }
+
+        .hover-glow-core:hover {
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            transform: scale(1.10);
+        }
+
+        /* Background cards */
+        .bg-card {
+            position: absolute;
+            width: 200px;
+            height: 120px;
+            border-radius: 1rem;
+            background: linear-gradient(45deg, #0ff, #0a0);
+            opacity: 0.5;
+            z-index: 0;
+        }
+    </style>
+</head>
+
+<body class="h-screen w-screen bg-[#0a0f14] flex items-center justify-center relative overflow-hidden">
+
+    <!-- Background bouncing cards -->
+    <div class="bg-card" id="bg1"></div>
+    <div class="bg-card" id="bg2"></div>
+    <div class="bg-card" id="bg3"></div>
+    <div class="bg-card" id="bg4"></div>
+    <div class="bg-card" id="bg5"></div> <!-- OUTER CARD -->
+    <div id="card1"
+        class="opacity-0 h-[350px] w-[650px] rounded-2xl bg-gradient-to-br from-[#0d1b1e] to-[#112d32] border border-[#00ffaa33] flex items-center justify-center transition-all duration-500 hover-glow cursor-pointer z-10">
+        <!-- MIDDLE CARD -->
+        <div id="card2"
+            class="opacity-0 h-[250px] w-[550px] rounded-2xl bg-gradient-to-br from-[#112d32] to-[#1a3b45] border border-[#00ccff44] flex items-center justify-center transition-all duration-500 hover-glow-inner cursor-pointer z-10">
+            <!-- INNER CARD -->
+            <div id="card3"
+                class="opacity-0 h-[150px] w-[450px] rounded-xl bg-[#1c1f26] border border-[#ffffff22] flex flex-col items-center justify-center text-white transition-all duration-500 hover-glow-core cursor-pointer z-10">
+                <h1 class="text-[38px] font-bold text-[#00ffaa] tracking-wide"> 404 </h1>
+                <h3 class="text-2xl mt-3 text-[#cfe7e6]"> Page Not Found </h3>
+            </div>
+        </div>
+    </div>
+    <script>  setTimeout(() => { document.getElementById("card1").classList.add("drop-anim"); }, 200); setTimeout(() => { document.getElementById("card2").classList.add("drop-anim"); }, 650); setTimeout(() => { document.getElementById("card3").classList.add("drop-anim"); }, 1100); const cards = [{ el: document.getElementById('bg1'), x: 50, y: 50, vx: 2, vy: 1.5 }, { el: document.getElementById('bg2'), x: 400, y: 150, vx: -1.5, vy: 2 }, { el: document.getElementById('bg3'), x: 200, y: 300, vx: 1.2, vy: -1.8 }, { el: document.getElementById('bg4'), x: 600, y: 100, vx: -2, vy: 1 }, { el: document.getElementById('bg5'), x: 300, y: 400, vx: 1.8, vy: -1.5 },]; const cardWidth = 200, cardHeight = 120; function animate() { const w = window.innerWidth; const h = window.innerHeight; cards.forEach(c => { c.x += c.vx; c.y += c.vy; if (c.x <= 0 || c.x + cardWidth >= w) c.vx *= -1; if (c.y <= 0 || c.y + cardHeight >= h) c.vy *= -1; c.el.style.transform = `translate(${c.x}px, ${c.y}px) rotate(${c.x + c.y}deg)`; }); for (let i = 0; i < cards.length; i++) { for (let j = i + 1; j < cards.length; j++) { const dx = cards[i].x - cards[j].x; const dy = cards[i].y - cards[j].y; const dist = Math.sqrt(dx * dx + dy * dy); if (dist < cardWidth) { [cards[i].vx, cards[j].vx] = [cards[j].vx, cards[i].vx];[cards[i].vy, cards[j].vy] = [cards[j].vy, cards[i].vy]; } } } requestAnimationFrame(animate); } animate(); </script>
+</body>
+
+</html>
